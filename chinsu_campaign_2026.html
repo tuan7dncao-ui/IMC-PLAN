@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHIN-SU Campaign 2026 — Vị Nhà 'Real' Nhất</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --red: #C8102E; --gold: #F5A623; --cream: #FDF6EC;
+    --dark: #1A1008; --brown: #3D1F0A; --warm: #E8D5B0;
+  }
+  body { background: var(--cream); font-family: 'Be Vietnam Pro', sans-serif; color: var(--dark); overflow-x: hidden; }
+
+  nav {
+    display: flex; gap: 0; padding: 16px 32px;
+    background: var(--dark); position: sticky; top: 0; z-index: 100; overflow-x: auto;
+  }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    color: var(--warm); font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 8px 14px; border-radius: 4px;
+    white-space: nowrap; transition: all 0.2s;
+  }
+  nav button.active, nav button:hover { background: var(--red); color: white; }
+
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  .hero {
+    min-height: 92vh; background: var(--dark);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 60px 32px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(200,16,46,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(245,166,35,0.15) 0%, transparent 50%);
+  }
+  .hero-eyebrow { font-size:11px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:24px; position:relative; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(48px,8vw,96px); font-weight:900; color:white; line-height:1; position:relative; }
+  .hero h1 span { color:var(--gold); font-style:italic; }
+  .hero-sub { margin-top:24px; font-size:18px; color:var(--warm); font-weight:300; letter-spacing:1px; position:relative; }
+  .hero-badge { margin-top:48px; background:var(--red); color:white; padding:14px 36px; border-radius:2px; font-size:13px; font-weight:700; letter-spacing:2px; text-transform:uppercase; display:inline-block; position:relative; }
+  .hero-tags { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:40px; position:relative; }
+  .tag { border:1px solid rgba(245,166,35,0.4); color:var(--gold); padding:6px 16px; border-radius:20px; font-size:12px; }
+
+  .wrap { max-width:900px; margin:0 auto; padding:60px 32px; }
+  .sec-header { margin-bottom:48px; }
+  .sec-eyebrow { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:12px; }
+  .sec-title { font-family:'Playfair Display',serif; font-size:clamp(32px,5vw,52px); font-weight:900; line-height:1.1; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px; }
+  .card { background:white; border-radius:4px; padding:32px; border-top:4px solid var(--red); box-shadow:0 2px 20px rgba(0,0,0,0.06); }
+  .card.gold { border-top-color:var(--gold); }
+  .card.dark-card { background:var(--dark); color:white; }
+  .card-num { font-family:'Playfair Display',serif; font-size:48px; font-weight:900; color:var(--warm); line-height:1; margin-bottom:16px; }
+  .card h3 { font-size:16px; font-weight:700; margin-bottom:10px; }
+  .card p { font-size:14px; line-height:1.7; color:#555; }
+  .card.dark-card p { color:var(--warm); }
+
+  .insight-box { background:var(--dark); color:white; border-radius:4px; padding:48px; border-left:6px solid var(--gold); margin-bottom:32px; }
+  .insight-box blockquote { font-family:'Playfair Display',serif; font-size:clamp(18px,3vw,26px); font-style:italic; font-weight:700; line-height:1.5; color:var(--cream); }
+  .insight-box .quote-src { margin-top:20px; color:var(--gold); font-size:12px; letter-spacing:2px; text-transform:uppercase; font-weight:600; }
+
+  .timeline { position:relative; padding-left:40px; }
+  .timeline::before { content:''; position:absolute; left:12px; top:0; bottom:0; width:2px; background:var(--warm); }
+  .tl-item { position:relative; margin-bottom:40px; }
+  .tl-dot { position:absolute; left:-34px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--red); border:3px solid white; box-shadow:0 0 0 2px var(--red); }
+  .tl-date { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--red); font-weight:700; margin-bottom:6px; }
+  .tl-title { font-size:18px; font-weight:700; margin-bottom:8px; }
+  .tl-desc { font-size:14px; color:#555; line-height:1.6; }
+  .tl-phase { display:inline-block; padding:4px 12px; border-radius:2px; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+  .phase-1 { background:rgba(200,16,46,0.1); color:var(--red); }
+  .phase-2 { background:rgba(245,166,35,0.15); color:#c07800; }
+  .phase-3 { background:rgba(61,31,10,0.1); color:var(--brown); }
+
+  .channel-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:16px; }
+  .ch-card { background:white; border-radius:4px; padding:24px; border:1px solid var(--warm); text-align:center; transition:transform 0.2s, box-shadow 0.2s; }
+  .ch-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(0,0,0,0.1); }
+  .ch-icon { font-size:32px; margin-bottom:12px; }
+  .ch-name { font-size:14px; font-weight:700; margin-bottom:6px; }
+  .ch-pct { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:var(--red); }
+  .ch-label { font-size:11px; color:#888; margin-top:2px; }
+
+  .budget-item { margin-bottom:20px; }
+  .budget-label { display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:8px; }
+  .budget-bar { height:8px; background:var(--warm); border-radius:4px; overflow:hidden; }
+  .budget-fill { height:100%; background:var(--red); border-radius:4px; transition:width 1s ease; }
+  .budget-fill.gold { background:var(--gold); }
+  .budget-fill.brown { background:var(--brown); }
+
+  .kpi-table { width:100%; border-collapse:collapse; }
+  .kpi-table th { background:var(--dark); color:white; padding:14px 16px; text-align:left; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
+  .kpi-table td { padding:14px 16px; font-size:14px; border-bottom:1px solid var(--warm); }
+  .kpi-table tr:nth-child(even) td { background:rgba(248,242,232,0.5); }
+  .kpi-val { font-weight:700; color:var(--red); }
+
+  .msg-hero { background:var(--red); color:white; text-align:center; padding:64px 32px; border-radius:4px; margin-bottom:32px; }
+  .msg-hero .msg-main { font-family:'Playfair Display',serif; font-size:clamp(28px,5vw,56px); font-weight:900; line-height:1.1; font-style:italic; }
+  .msg-hero .msg-sub { margin-top:16px; font-size:16px; opacity:0.85; }
+
+  .divider { display:flex; align-items:center; gap:16px; margin:40px 0; color:var(--warm); }
+  .divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--warm); }
+  .divider span { font-size:18px; }
+
+  .tactic { display:flex; gap:24px; align-items:flex-start; padding:24px; border-radius:4px; margin-bottom:16px; background:white; border:1px solid var(--warm); }
+  .tactic-num { font-family:'Playfair Display',serif; font-size:36px; font-weight:900; color:var(--warm); line-height:1; min-width:48px; }
+  .tactic h4 { font-size:16px; font-weight:700; margin-bottom:6px; color:var(--red); }
+  .tactic p { font-size:13px; color:#555; line-height:1.6; }
+
+  @media (max-width:600px) {
+    .wrap { padding:40px 20px; }
+    nav { padding:12px 16px; }
+    .insight-box { padding:32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <button class="active" onclick="show('overview')">Tổng quan</button>
+  <button onclick="show('insight')">Insight & Big Idea</button>
+  <button onclick="show('message')">Key Message</button>
+  <button onclick="show('tactics')">Chiến thuật</button>
+  <button onclick="show('media')">Kênh & Budget</button>
+  <button onclick="show('timeline')">Timeline</button>
+  <button onclick="show('kpi')">KPIs</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div class="section active" id="overview">
+  <div class="hero">
+    <div class="hero-eyebrow">Chiến dịch truyền thông H2 2026</div>
+    <h1>VỊ NHÀ <span>'REAL'</span> NHẤT<br>CHIN-SU <span>'DEAL'</span> TẤT</h1>
+    <p class="hero-sub">Xốt nhà hàng CHIN-SU × Sinh viên xa nhà</p>
+    <div class="hero-badge">Campaign Proposal 2026</div>
+    <div class="hero-tags">
+      <span class="tag">Tháng 7 – 12 / 2026</span>
+      <span class="tag">Gen Z · Tân sinh viên</span>
+      <span class="tag">360° Integrated Campaign</span>
+      <span class="tag">Tết 2027 Extension</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Brand Context</div>
+      <div class="sec-title">Bối cảnh<br>& Cơ hội thị trường</div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Sản phẩm</h3>
+        <p>Xốt nhà hàng CHIN-SU — dòng xốt nêm chuyên dụng mang hương vị nhà hàng chuẩn vị, tiện lợi cho nấu tại nhà.</p>
+      </div>
+      <div class="card gold">
+        <div class="card-num">02</div>
+        <h3>Target Audience</h3>
+        <p>Sinh viên năm 1–2 (18–22 tuổi) vừa xa nhà, đang tập sống tự lập, lịch học bận, ít kinh nghiệm nấu ăn.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Problem / Opportunity</h3>
+        <p>Nhu cầu tự nấu ăn nhanh, ngon, quen vị đang tăng mạnh trong nhóm sinh viên xa nhà. Chin-su có thể trở thành "người bạn bếp" đầu tiên.</p>
+      </div>
+      <div class="card dark-card">
+        <div class="card-num">04</div>
+        <h3>Comm. Task</h3>
+        <p>Tạo brand relevance với TA mới — sinh viên, bằng cách gắn Chin-su với cảm xúc "vị nhà" & sự chủ động trưởng thành.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INSIGHT -->
+<div class="section" id="insight">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Consumer Truth</div>
+      <div class="sec-title">Insight &<br>Big Idea</div>
+    </div>
+    <div class="insight-box">
+      <blockquote>"Muốn tự nấu để thấy mình trưởng thành — nhưng thiếu thời gian, thiếu kinh nghiệm. Món không ngon, nhớ nhà lại càng rõ hơn."</blockquote>
+      <div class="quote-src">Consumer Insight · Sinh viên xa nhà</div>
+    </div>
+    <div class="cards" style="margin-bottom:32px">
+      <div class="card">
+        <h3>🎓 Functional Need</h3>
+        <p>Cần giải pháp nấu ăn nhanh, dễ dùng, chuẩn vị — không đòi hỏi kỹ năng hay thời gian nhiều.</p>
+      </div>
+      <div class="card gold">
+        <h3>❤️ Emotional Need</h3>
+        <p>Muốn cảm giác tự chủ, trưởng thành, và giữ kết nối cảm xúc với gia đình qua bữa ăn quen thuộc.</p>
+      </div>
+    </div>
+    <div class="divider"><span>✦</span></div>
+    <div class="sec-header">
+      <div class="sec-eyebrow">Big Idea</div>
+      <div class="sec-title">Chin-su: Trợ thủ<br>bếp tin cậy của Gen Z</div>
+    </div>
+    <div class="insight-box" style="border-left-color:var(--red);">
+      <blockquote>"Chin-su không chỉ là gia vị — đó là người bạn đồng hành giúp sinh viên dễ dàng tạo ra bữa ăn chuẩn vị nhà, bất cứ lúc nào, dù xa nhà bao xa."</blockquote>
+      <div class="quote-src">Brand Big Idea · CHIN-SU 2026</div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>🏠 Emotional Territory</h3>
+        <p><strong>"Vị nhà"</strong> — sự ấm áp, quen thuộc của những bữa cơm gia đình được tái hiện ngay tại phòng trọ.</p>
+      </div>
+      <div class="card gold">
+        <h3>💪 Brand Role</h3>
+        <p><strong>"Trợ thủ đắc lực"</strong> — không phán xét, không phức tạp, luôn sẵn sàng giúp bữa ăn hoàn hảo dù bạn là đầu bếp nghiệp dư.</p>
+      </div>
+      <div class="card">
+        <h3>✨ Brand Promise</h3>
+        <p><strong>"Chuẩn vị trong 1 nốt nhạc"</strong> — bất kỳ ai cũng nấu được món ngon, và đó là chiến thắng đáng tự hào.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGE -->
+<div class="section" id="message">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Creative Strategy</div>
+      <div class="sec-title">Key Message &<br>Hướng sáng tạo</div>
+    </div>
+    <div class="msg-hero">
+      <div class="msg-main">"Vị nhà 'real' nhất,<br>Chin-su 'deal' tất"</div>
+      <div class="msg-sub">Wordplay Gen-Z · Authentic · Empowering</div>
+    </div>
+    <div class="cards" style="margin-bottom:40px">
+      <div class="card">
+        <h3>🎯 Message Lớp 1 — Rational</h3>
+        <p>"Chin-su giúp món ăn nhanh mà chuẩn vị" — nhấn vào tính tiện lợi và chất lượng vượt trội so với nêm nếm thủ công.</p>
+      </div>
+      <div class="card gold">
+        <h3>💛 Message Lớp 2 — Emotional</h3>
+        <p>"Mỗi bữa tự nấu là một lần chiến thắng bản thân" — kết nối cảm xúc tự hào, trưởng thành của sinh viên xa nhà.</p>
+      </div>
+      <div class="card dark-card">
+        <h3>🔥 Message Lớp 3 — Social</h3>
+        <p>"Flex bữa ăn tự nấu, không cần phải chef" — tạo shareable moments trên MXH, biến nấu ăn thành content Gen Z.</p>
+      </div>
+    </div>
+    <div class="divider"><span>✦</span></div>
+    <div class="sec-header">
+      <div class="sec-eyebrow">Creative Execution</div>
+      <div class="sec-title">Hướng triển khai<br>sáng tạo</div>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <h3>🎬 Visual Territory</h3>
+        <p>Aesthetic "phòng trọ thực tế" — không hoàn hảo, không giả tạo. Góc bếp nhỏ, ánh đèn vàng, khói bốc lên, gương mặt rạng rỡ. Authentic Gen Z.</p>
+      </div>
+      <div class="card gold">
+        <h3>🗣️ Tone of Voice</h3>
+        <p>Thân thiện, đồng cảm, hơi "bạn bè". Dùng ngôn ngữ Gen Z tự nhiên — không cố cool, không giáo điều.</p>
+      </div>
+      <div class="card">
+        <h3>🎵 Sound Identity</h3>
+        <p>Jingle ngắn catchy có thể remix/trend trên TikTok. Âm thanh "xèo xèo" kết hợp nhạc indie-folk ấm áp.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TACTICS -->
+<div class="section" id="tactics">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Communication Tactics</div>
+      <div class="sec-title">5 Chiến thuật<br>trọng tâm</div>
+    </div>
+    <div class="tactic">
+      <div class="tactic-num">01</div>
+      <div>
+        <h4>🎬 Hero Film — "Bữa Đầu Tiên Xa Nhà"</h4>
+        <p>TVC 60s + short-form 15s kể câu chuyện tân sinh viên ngày đầu tự nấu. Thất bại, loay hoay, rồi Chin-su xuất hiện — bữa ăn đầu tiên chuẩn vị, khoảnh khắc gọi video cho ba mẹ tự hào. Phát sóng YouTube, Facebook, TikTok. Timing: Tháng 8–9 (mùa nhập học).</p>
+      </div>
+    </div>
+    <div class="tactic">
+      <div class="tactic-num">02</div>
+      <div>
+        <h4>📱 TikTok Challenge — #BếpSinhViênChinSu</h4>
+        <p>UGC challenge: sinh viên quay video "nấu 1 món trong 10 phút với Chin-su". Bắt đầu bằng 10 KOL/KOC sinh viên, sau đó lan rộng organically. Mục tiêu: 50,000+ video submissions trong 4 tuần.</p>
+      </div>
+    </div>
+    <div class="tactic">
+      <div class="tactic-num">03</div>
+      <div>
+        <h4>🏫 Campus Activation — "Bếp Chin-su Di Động"</h4>
+        <p>Pop-up cooking station tại 20+ trường ĐH lớn (HN, HCM, Đà Nẵng). Sinh viên tham gia nấu thử tại chỗ, nhận sample, chụp ảnh, check-in. Gamification: "Chuẩn vị thử thách" — ai nấu ngon nhất win voucher. Kết hợp live stream MXH.</p>
+      </div>
+    </div>
+    <div class="tactic">
+      <div class="tactic-num">04</div>
+      <div>
+        <h4>🤝 Influencer & KOC Partnership</h4>
+        <p>Tier 1 (Macro): 2–3 lifestyle/food creator có TA là Gen Z (1M+ followers). Tier 2 (Micro KOC): 30–50 sv content creator authentic. Tier 3 (Nano): seeding vào 100+ hội nhóm "Sinh viên tự nấu ăn". Content: recipes, phòng trọ diaries, cooking fails → success.</p>
+      </div>
+    </div>
+    <div class="tactic">
+      <div class="tactic-num">05</div>
+      <div>
+        <h4>🎁 Tết 2027 Extension — "Vị Nhà Trong Mỗi Bữa Tết"</h4>
+        <p>Giai đoạn Nov–Jan: chuyển message từ "tự lập" sang "kết nối gia đình". Sinh viên nấu món Tết bằng Chin-su, quay video gửi về nhà. PR angle: "Lần đầu con tự nấu mâm cỗ Tết". Gift set Chin-su phiên bản Tết giới hạn.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MEDIA -->
+<div class="section" id="media">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Media Strategy</div>
+      <div class="sec-title">Kênh truyền thông<br>& Phân bổ ngân sách</div>
+    </div>
+    <div class="channel-grid" style="margin-bottom:48px">
+      <div class="ch-card"><div class="ch-icon">📱</div><div class="ch-name">TikTok</div><div class="ch-pct">35%</div><div class="ch-label">ngân sách</div></div>
+      <div class="ch-card"><div class="ch-icon">📘</div><div class="ch-name">Facebook / Instagram</div><div class="ch-pct">25%</div><div class="ch-label">ngân sách</div></div>
+      <div class="ch-card"><div class="ch-icon">▶️</div><div class="ch-name">YouTube</div><div class="ch-pct">15%</div><div class="ch-label">ngân sách</div></div>
+      <div class="ch-card"><div class="ch-icon">🏫</div><div class="ch-name">Campus Activation</div><div class="ch-pct">15%</div><div class="ch-label">ngân sách</div></div>
+      <div class="ch-card"><div class="ch-icon">🎙️</div><div class="ch-name">KOL / KOC</div><div class="ch-pct">8%</div><div class="ch-label">ngân sách</div></div>
+      <div class="ch-card"><div class="ch-icon">📰</div><div class="ch-name">PR & Earned</div><div class="ch-pct">2%</div><div class="ch-label">ngân sách</div></div>
+    </div>
+    <div class="sec-header">
+      <div class="sec-eyebrow">Budget Allocation</div>
+      <div class="sec-title">Phân bổ chi tiết</div>
+    </div>
+    <div class="budget-item"><div class="budget-label"><span>TikTok Paid & Challenge</span><span>35%</span></div><div class="budget-bar"><div class="budget-fill" style="width:35%"></div></div></div>
+    <div class="budget-item"><div class="budget-label"><span>Facebook/Instagram Ads</span><span>25%</span></div><div class="budget-bar"><div class="budget-fill" style="width:25%"></div></div></div>
+    <div class="budget-item"><div class="budget-label"><span>YouTube TVC + Pre-roll</span><span>15%</span></div><div class="budget-bar"><div class="budget-fill gold" style="width:15%"></div></div></div>
+    <div class="budget-item"><div class="budget-label"><span>Campus Activation (20 trường)</span><span>15%</span></div><div class="budget-bar"><div class="budget-fill gold" style="width:15%"></div></div></div>
+    <div class="budget-item"><div class="budget-label"><span>KOL/KOC (Macro + Micro + Nano)</span><span>8%</span></div><div class="budget-bar"><div class="budget-fill brown" style="width:8%"></div></div></div>
+    <div class="budget-item"><div class="budget-label"><span>PR, Earned Media & Contingency</span><span>2%</span></div><div class="budget-bar"><div class="budget-fill brown" style="width:2%"></div></div></div>
+    <div class="divider"><span>✦</span></div>
+    <div class="cards">
+      <div class="card">
+        <h3>🎯 Media Rationale</h3>
+        <p>TikTok ưu tiên vì 80%+ Gen Z VN dùng hàng ngày. Campus activation tạo trải nghiệm thực tế. KOC nano tăng authenticity & trust.</p>
+      </div>
+      <div class="card gold">
+        <h3>📊 Total Reach Target</h3>
+        <p><strong>Phase 1:</strong> 15M impressions<br><strong>Phase 2:</strong> 25M impressions<br><strong>Phase 3 (Tết):</strong> 20M impressions<br>Tổng: ~60M+ impressions</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="section" id="timeline">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Campaign Roadmap</div>
+      <div class="sec-title">Timeline<br>Tháng 7/2026 – 2/2027</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-phase phase-1">Phase 1 — Seeding</span>
+        <div class="tl-date">Tháng 7 – Đầu tháng 8 / 2026</div>
+        <div class="tl-title">Gieo hạt: Tạo buzz trước mùa nhập học</div>
+        <div class="tl-desc">Seeding KOC nano vào hội nhóm sinh viên. Teaser content "Bạn đã sẵn sàng tự nấu chưa?" Social listening & cộng đồng warm-up. Chuẩn bị assets cho Hero Film.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-phase phase-1">Phase 1 — Launch</span>
+        <div class="tl-date">Giữa tháng 8 – Tháng 9 / 2026</div>
+        <div class="tl-title">Launch: Hero Film + TikTok Challenge</div>
+        <div class="tl-desc">Ra mắt TVC "Bữa Đầu Tiên Xa Nhà" trên YouTube, Facebook, TikTok. Khai trận #BếpSinhViênChinSu cùng 10 KOL/KOC. Campus activation tại 10 trường đầu tiên (HN & HCM). Paid media full force.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-phase phase-2">Phase 2 — Engagement</span>
+        <div class="tl-date">Tháng 10 – 11 / 2026</div>
+        <div class="tl-title">Duy trì: Sustain engagement & UGC</div>
+        <div class="tl-desc">Campus activation mở rộng 10 trường tiếp theo (Đà Nẵng, Cần Thơ, Huế). Recipe content series "30 món dễ với Chin-su". Cuộc thi nấu ăn online (best UGC wins). Retargeting media với TA đã engage.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <span class="tl-phase phase-3">Phase 3 — Tết</span>
+        <div class="tl-date">Tháng 12/2026 – Tháng 2/2027</div>
+        <div class="tl-title">Tết Extension: "Vị Nhà Trong Mâm Tết"</div>
+        <div class="tl-desc">Chuyển message sang "kết nối gia đình qua bữa Tết". Sinh viên nấu món Tết quay video gửi ba mẹ. Gift set phiên bản Tết giới hạn. TVC Tết ngắn. PR angle: "Cái Tết đầu tiên con tự nấu".</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KPI -->
+<div class="section" id="kpi">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Measurement</div>
+      <div class="sec-title">KPIs &<br>Đánh giá hiệu quả</div>
+    </div>
+    <table class="kpi-table">
+      <thead><tr><th>Mục tiêu</th><th>KPI</th><th>Target</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Awareness</strong></td><td>Total Reach (Unique)</td><td class="kpi-val">30M+</td></tr>
+        <tr><td><strong>Awareness</strong></td><td>Brand Recall (khảo sát post-campaign)</td><td class="kpi-val">+15 điểm</td></tr>
+        <tr><td><strong>Engagement</strong></td><td>TikTok Challenge video submissions</td><td class="kpi-val">50,000+</td></tr>
+        <tr><td><strong>Engagement</strong></td><td>Avg. Engagement Rate (social)</td><td class="kpi-val">≥ 5%</td></tr>
+        <tr><td><strong>Engagement</strong></td><td>UGC total pieces (mọi nền tảng)</td><td class="kpi-val">100,000+</td></tr>
+        <tr><td><strong>Consideration</strong></td><td>Purchase Intent (sv trong vùng campaign)</td><td class="kpi-val">+20%</td></tr>
+        <tr><td><strong>Consideration</strong></td><td>Brand Relevance với TA 18–22</td><td class="kpi-val">+25 điểm</td></tr>
+        <tr><td><strong>Activation</strong></td><td>Campus event attendance</td><td class="kpi-val">50,000 sv</td></tr>
+        <tr><td><strong>Activation</strong></td><td>Sample distributed</td><td class="kpi-val">100,000 gói</td></tr>
+        <tr><td><strong>Sales</strong></td><td>Tăng trưởng doanh số trong TA</td><td class="kpi-val">+18% YoY</td></tr>
+        <tr><td><strong>Tết</strong></td><td>Tết gift set sell-through rate</td><td class="kpi-val">≥ 80%</td></tr>
+      </tbody>
+    </table>
+    <div class="divider"><span>✦</span></div>
+    <div class="msg-hero">
+      <div class="msg-main">"Vị nhà 'real' nhất,<br>Chin-su 'deal' tất"</div>
+      <div class="msg-sub">Chin-su × Sinh viên × Trọn vẹn mỗi bữa ăn · 2026–2027</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const idx = ['overview','insight','message','tactics','media','timeline','kpi'].indexOf(id);
+    document.querySelectorAll('nav button')[idx].classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
